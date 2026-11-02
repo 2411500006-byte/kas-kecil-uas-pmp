@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "705417870939",
+    "project_id": "pmp-4-88662",
+    "storage_bucket": "pmp-4-88662.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:705417870939:android:9e83d69d3b8613d7ac097e",
+        "android_client_info": {
+          "package_name": "com.example.kas_kecil"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCBAMRRBf2-o7o2aH0GYTgvx7VWIx8EiyM"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
