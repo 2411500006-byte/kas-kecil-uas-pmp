@@ -4,7 +4,6 @@ import 'package:provider/provider.dart';
 import 'package:flutter/services.dart';
 import '../providers/transaction_provider.dart';
 import '../models/transaction_model.dart';
-import 'login_screen.dart';
 import 'api_list_screen.dart';
 
 class HomeScreen extends StatefulWidget {
@@ -99,7 +98,6 @@ class _HomeScreenState extends State<HomeScreen> {
               onPressed: () async {
                 final user = FirebaseAuth.instance.currentUser;
                 if (user == null) return;
-                // INI YANG DIBENERIN: double, bukan int!
                 final amount =
                     double.tryParse(amountCtrl.text) ?? 0;
                 if (titleCtrl.text.isEmpty || amount <= 0) return;
@@ -117,19 +115,17 @@ class _HomeScreenState extends State<HomeScreen> {
                     uid: user.uid,
                     createdAt: DateTime.now(),
                   ));
-             } else {
-  // Update butuh 2 parameter: id + Map
-  // Jadi kita bikin Model dulu, terus ubah jadi Map pake .toMap()
-  final updated = TransactionModel(
-    id: data.id,
-    title: titleCtrl.text,
-    amount: amount,
-    type: type,
-    uid: user.uid,
-    createdAt: data.createdAt,
-  );
-  await provider.update(data.id, updated.toMap());
-}
+                } else {
+                  final updated = TransactionModel(
+                    id: data.id,
+                    title: titleCtrl.text,
+                    amount: amount,
+                    type: type,
+                    uid: user.uid,
+                    createdAt: data.createdAt,
+                  );
+                  await provider.update(data.id, updated.toMap());
+                }
                 if (ctx.mounted) Navigator.pop(ctx);
               },
               child: Text('Simpan'),
@@ -146,7 +142,6 @@ class _HomeScreenState extends State<HomeScreen> {
     final provider = Provider.of<TransactionProvider>(context);
     final items = provider.items;
 
-    // INI JUGA DIBENERIN: double!
     double totalMasuk = 0;
     double totalKeluar = 0;
     for (var e in items) {
@@ -176,13 +171,9 @@ class _HomeScreenState extends State<HomeScreen> {
           IconButton(
             icon: Icon(Icons.logout),
             onPressed: () async {
+              // UDAH DIBENERIN: Cuma signOut aja!
+              // Jangan pake Navigator lagi, biar AuthGate yang pindahin
               await FirebaseAuth.instance.signOut();
-              if (context.mounted) {
-                Navigator.pushReplacement(
-                  context,
-                  MaterialPageRoute(builder: (_) => LoginScreen()),
-                );
-              }
             },
           ),
         ],
