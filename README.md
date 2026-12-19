@@ -1,17 +1,32 @@
-# kas_kecil
+# Kas Kecil - UAS Pemrograman Mobile
 
-A new Flutter project.
+Aplikasi pencatat keuangan sederhana berbasis Flutter dan Firebase.
 
-## Getting Started
+**Nama:** Ahmad Aziz
+**NIM:** 2411500006
+**Kelas:** PMP
+**Application ID:** id.ac.atmaluhur.kaskecil
 
-This project is a starting point for a Flutter application.
+## Fitur
+- Splash screen
+- Register dan Login dengan Firebase Authentication
+- Tambah, edit, dan hapus transaksi (CRUD) dengan Cloud Firestore
+- Hitung saldo, total pemasukan, dan total pengeluaran otomatis
+- List data dari REST API (DummyJSON) dan halaman detail
+- Platform Channel untuk membaca level baterai Android
+- State management menggunakan Provider
 
-A few resources to get you started if this is your first Flutter project:
+## Teknologi
+- Flutter
+- Firebase Authentication
+- Cloud Firestore
+- Provider
+- HTTP
 
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
+## Cara Menjalankan
+1. Clone repository ini
+2. Jalankan `flutter pub get`
+3. Hubungkan HP Android dengan USB debugging aktif
+4. Jalankan `flutter run`
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+## Build APK Release
